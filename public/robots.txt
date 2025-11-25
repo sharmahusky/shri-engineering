@@ -1,0 +1,9 @@
+# Robots.txt for Shri Engineering - Filtration & Fabrication
+# Website: https://www.shriengineering.com/
+# Location: India
+
+User-agent: *
+Allow: /
+
+# XML Sitemap location
+Sitemap: https://www.shriengineering.org/sitemap.xml
