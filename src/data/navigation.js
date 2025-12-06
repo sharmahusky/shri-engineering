@@ -9,14 +9,14 @@ export const navigationItems = [
   {
     id: "about",
     label: "About",
-    path: "#about",
-    type: "anchor"
+    path: "/about",
+    type: "link"
   },
   {
     id: "products",
     label: "Products",
-    path: "#products",
-    type: "anchor"
+    path: "/products",
+    type: "link"
   },
   {
     id: "clients",
@@ -36,16 +36,16 @@ export const navigationItems = [
 // Footer navigation
 export const footerNavigation = {
   quickLinks: [
-    { label: "About", path: "#about" },
-    { label: "Products", path: "#products" },
+    { label: "About", path: "/about" },
+    { label: "Products", path: "/products" },
     { label: "Clients", path: "#clients" },
     { label: "Contact", path: "/contact" }
   ],
   expertise: [
-    { label: "Filter Housings", path: "#products" },
-    { label: "Duplex Strainers", path: "#products" },
-    { label: "Pressure Vessels", path: "#products" },
-    { label: "Custom Fabrication", path: "#about" }
+    { label: "Filter Housings", path: "/products" },
+    { label: "Duplex Strainers", path: "/products" },
+    { label: "Pressure Vessels", path: "/products" },
+    { label: "Custom Fabrication", path: "/about" }
   ],
   legal: [
     { label: "Privacy Policy", path: "#" },

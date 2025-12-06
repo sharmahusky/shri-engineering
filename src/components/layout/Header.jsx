@@ -1,12 +1,20 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { navigationItems, companyInfo } from '../../data';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   const handleNavClick = () => {
     setIsMenuOpen(false);
+  };
+
+  const isActive = (path) => {
+    if (path === '/') {
+      return location.pathname === '/';
+    }
+    return location.pathname.startsWith(path);
   };
 
   const renderNavItem = (item, className = 'nav-link') => {
@@ -23,11 +31,14 @@ const Header = () => {
       );
     }
 
+    const activeClass = isActive(item.path) ? 'text-primary-500 font-semibold' : '';
+    const combinedClassName = `${className} ${activeClass}`.trim();
+
     return (
       <Link
         key={item.id}
         to={item.path}
-        className={className}
+        className={combinedClassName}
         onClick={handleNavClick}
       >
         {item.label}
@@ -55,9 +66,12 @@ const Header = () => {
         <div className="hidden md:flex items-center space-x-6">
           {navigationItems.map((item) => {
             if (item.isButton) {
+              const activeButtonClass = isActive(item.path)
+                ? 'bg-primary-600'
+                : 'bg-primary-500 hover:bg-primary-600';
               return renderNavItem(
                 item,
-                'bg-primary-500 text-white px-5 py-2.5 rounded-full font-medium hover:bg-primary-600 transition-colors duration-200 shadow-sm'
+                `${activeButtonClass} text-white px-5 py-2.5 rounded-full font-medium transition-colors duration-200 shadow-sm`
               );
             }
             return renderNavItem(item);
@@ -80,14 +94,20 @@ const Header = () => {
           <div className="container-responsive py-4 space-y-2">
             {navigationItems.map((item) => {
               if (item.isButton) {
+                const activeButtonClass = isActive(item.path)
+                  ? 'bg-primary-600'
+                  : 'bg-primary-500';
                 return renderNavItem(
                   item,
-                  'block w-full rounded-full bg-primary-500 text-white text-center py-3 font-semibold'
+                  `block w-full rounded-full ${activeButtonClass} text-white text-center py-3 font-semibold`
                 );
               }
+              const activeMobileClass = isActive(item.path)
+                ? 'bg-primary-50 text-primary-500'
+                : 'text-secondary-700 hover:bg-primary-50 hover:text-primary-500';
               return renderNavItem(
                 item,
-                'block rounded-lg px-4 py-3 text-secondary-700 hover:bg-primary-50 hover:text-primary-500 font-medium transition-colors duration-200'
+                `block rounded-lg px-4 py-3 ${activeMobileClass} font-medium transition-colors duration-200`
               );
             })}
           </div>
